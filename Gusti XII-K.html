@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendataan Keterlambatan Siswa - SMAN 1 Tarakan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --late: #e67e22;
+            --info: #3498db;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 0;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        /* Header */
+        .top-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 0;
+            border-bottom: 3px solid var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        .top-header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .top-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .top-header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .phone-number {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #34495e 100%);
+            color: white;
+            padding: 20px 0;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--accent);
+        }
+        
+        .logo img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .school-name h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+        
+        .school-name p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            max-width: 400px;
+            color: #ecf0f1;
+        }
+        
+        .school-motto {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        /* Konten utama */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #dfe6e9;
+        }
+        
+        .app-header {
+            background: linear-gradient(to right, var(--primary), #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+        
+        .app-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .app-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .app-info {
+            display: flex;
+            justify-content: space-between;
+            background-color: #ecf0f1;
+            padding: 15px 25px;
+            border-bottom: 1px solid #bdc3c7;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            background: linear-gradient(to right, #ecf0f1, #dfe6e9);
+        }
+        
+        .app-info span {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 25px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            min-width: 350px;
+            padding: 25px;
+            border-right: 1px solid #eee;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-right: 15px;
+        }
+        
+        .right-panel {
+            flex: 1.5;
+            min-width: 500px;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--accent);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 18px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .time-input-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .time-input-group input {
+            flex: 1;
+        }
+        
+        .current-time-display {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            background-color: #ecf0f1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .late-reason-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .reason-option {
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .reason-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary);
+        }
+        
+        .reason-option.selected {
+            background-color: #e8f4fc;
+            border-color: var(--secondary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .reason-option i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+            color: var(--secondary);
+        }
+        
+        .btn {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--secondary), #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2980b9, var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #7f8c8d, #95a5a6);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(to right, #95a5a6, #7f8c8d);
+            transform: translateY(-3px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #219653);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning), #e67e22);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger), #c0392b);
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 18px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 2px solid #dfe6e9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-controls select {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 2px solid #bdc3c7;
+            background-color: white;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 2px solid #bdc3c7;
+            font-size: 1rem;
+        }
+        
+        .late-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #dfe6e9;
+        }
+        
+        .late-table th {
+            background: linear-gradient(to right, var(--primary), #34495e);
+            color: white;
+            text-align: left;
+            padding: 18px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .late-table td {
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .late-table tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.005);
+            transition: transform 0.2s;
+        }
+        
+        .status-badge {
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-terlambat {
+            background-color: #fef9e7;
+            color: #d68910;
+            border: 1px solid #f7dc6f;
+        }
+        
+        .status-sangat-terlambat {
+            background-color: #fdedec;
+            color: #c0392b;
+            border: 1px solid #f1948a;
+        }
+        
+        .status-ringan {
+            background-color: #e8f8f5;
+            color: #117864;
+            border: 1px solid #82e0aa;
+        }
+        
+        .action-icons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-icons i {
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        .fa-check-circle {
+            color: var(--success);
+        }
+        
+        .fa-check-circle:hover {
+            background-color: rgba(39, 174, 96, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .fa-edit {
+            color: var(--warning);
+        }
+        
+        .fa-edit:hover {
+            background-color: rgba(243, 156, 18, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .fa-trash-alt {
+            color: var(--danger);
+        }
+        
+        .fa-trash-alt:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .stat-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .stat-info p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #dfe6e9;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border: 3px solid var(--accent);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--danger);
+            background-color: #f8f9fa;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+            margin-top: 35px;
+        }
+        
+        .current-time {
+            text-align: center;
+            padding: 18px;
+            background: linear-gradient(to right, var(--primary), #34495e);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .late-duration {
+            font-weight: bold;
+            color: var(--late);
+            font-size: 1.1rem;
+        }
+        
+        .schedule-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f4fc 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 2px solid #dfe6e9;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .schedule-info h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .schedule-list {
+            list-style: none;
+        }
+        
+        .schedule-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #dfe6e9;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+        }
+        
+        .schedule-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .time-cell {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--primary);
+            background-color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .warning-note {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #fef9e7;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                border-right: none;
+                border-bottom: 2px solid #eee;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .main-header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .school-motto {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .app-header h2 {
+                font-size: 1.7rem;
+            }
+            
+            .app-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-logo img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .footer-address {
+            margin-top: 20px;
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .system-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        
+        .system-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="top-header">
+        <div class="top-header-container">
+            <div class="top-header-left">
+                <span><i class="fas fa-clock"></i> Sistem Pendataan Keterlambatan Siswa</span>
+            </div>
+            <div class="top-header-right">
+                <span class="phone-number"><i class="fas fa-phone"></i> (0551) 21217</span>
+                <span id="header-date-time">Minggu, 26 Januari 2026 10:45 AM</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-header">
+        <div class="main-header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="logo.jpeg" alt="Logo SMAN 1 Tarakan" id="school-logo">
+                </div>
+                <div class="school-name">
+                    <h1>SMAN 1 TARAKAN</h1>
+                    <p>Jl. Ki Hadjar Dewantara Kel. Karang Balik Kec. Tarakan Barat<br>Kota Tarakan Prov. Kalimantan Utara</p>
+                </div>
+            </div>
+            <div class="school-motto">
+                -BERSATU-
+            </div>
+        </div>
+    </div>
+    
+    <!-- Konten utama aplikasi -->
+    <div class="container fade-in">
+        <div class="app-header">
+            <h2><i class="fas fa-user-clock"></i> Sistem Pendataan Keterlambatan Siswa</h2>
+            <p>SMAN 1 Tarakan - Sistem digital untuk mencatat dan memantau keterlambatan siswa</p>
+        </div>
+        
+        <div class="app-info">
+            <div><i class="fas fa-user-tie"></i> Pengguna: <span id="current-user">Guru Piket / BK</span></div>
+            <div><i class="fas fa-calendar-day"></i> Tanggal Hari Ini: <span id="current-date">26 Januari 2026</span></div>
+            <div><i class="fas fa-exclamation-triangle"></i> Total Keterlambatan: <span id="total-lates">4</span></div>
+        </div>
+        
+        <div class="content">
+            <div class="left-panel">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Form Input Keterlambatan</h2>
+                
+                <form id="lateForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName"><i class="fas fa-user-graduate"></i> Nama Siswa</label>
+                            <input type="text" id="studentName" placeholder="Masukkan nama lengkap siswa" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentClass"><i class="fas fa-graduation-cap"></i> Kelas</label>
+                            <select id="studentClass" required>
+                                <option value="">Pilih Kelas</option>
+                                <!-- Kelas X -->
+                                <option value="X-A">X-A</option>
+                                <option value="X-B">X-B</option>
+                                <option value="X-C">X-C</option>
+                                <option value="X-D">X-D</option>
+                                <option value="X-E">X-E</option>
+                                <option value="X-F">X-F</option>
+                                <option value="X-G">X-G</option>
+                                <option value="X-H">X-H</option>
+                                <option value="X-I">X-I</option>
+                                <option value="X-J">X-J</option>
+                                <option value="X-K">X-K</option>
+                                <option value="X-L">X-L</option>
+                                
+                                <!-- Kelas XI -->
+                                <option value="XI-A">XI-A</option>
+                                <option value="XI-B">XI-B</option>
+                                <option value="XI-C">XI-C</option>
+                                <option value="XI-D">XI-D</option>
+                                <option value="XI-E">XI-E</option>
+                                <option value="XI-F">XI-F</option>
+                                <option value="XI-G">XI-G</option>
+                                <option value="XI-H">XI-H</option>
+                                <option value="XI-I">XI-I</option>
+                                <option value="XI-J">XI-J</option>
+                                <option value="XI-K">XI-K</option>
+                                <option value="XI-L">XI-L</option>
+                                
+                                <!-- Kelas XII -->
+                                <option value="XII-A">XII-A</option>
+                                <option value="XII-B">XII-B</option>
+                                <option value="XII-C">XII-C</option>
+                                <option value="XII-D">XII-D</option>
+                                <option value="XII-E">XII-E</option>
+                                <option value="XII-F">XII-F</option>
+                                <option value="XII-G">XII-G</option>
+                                <option value="XII-H">XII-H</option>
+                                <option value="XII-I">XII-I</option>
+                                <option value="XII-J">XII-J</option>
+                                <option value="XII-K">XII-K</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lateDate"><i class="fas fa-calendar-day"></i> Tanggal Keterlambatan</label>
+                            <input type="date" id="lateDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lateTime"><i class="fas fa-clock"></i> Waktu Datang</label>
+                            <div class="time-input-group">
+                                <input type="time" id="lateTime" required>
+                                <div class="current-time-display">
+                                    <i class="fas fa-clock"></i> Sekarang: <span id="current-time">10:45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-exclamation-circle"></i> Alasan Keterlambatan</label>
+                        <div class="late-reason-options">
+                            <div class="reason-option" data-reason="macet">
+                                <i class="fas fa-car"></i>
+                                <div>Macet / Transportasi</div>
+                            </div>
+                            <div class="reason-option" data-reason="sakit">
+                                <i class="fas fa-head-side-cough"></i>
+                                <div>Sakit / Keadaan Darurat</div>
+                            </div>
+                            <div class="reason-option" data-reason="keluarga">
+                                <i class="fas fa-home"></i>
+                                <div>Urusan Keluarga</div>
+                            </div>
+                            <div class="reason-option" data-reason="lainnya">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div>Lainnya</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="lateReason" value="macet" required>
+                        <textarea id="lateDescription" rows="3" placeholder="Keterangan tambahan (opsional)" style="margin-top: 15px;"></textarea>
+                    </div>
+                    
+                    <div class="schedule-info">
+                        <h4><i class="fas fa-calendar-alt"></i> Jadwal Masuk Sekolah</h4>
+                        <ul class="schedule-list">
+                            <li>Senin - Jumat: <span class="time-cell">07:15 WITA</span></li>
+                        </ul>
+                        <div class="warning-note">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Perhatian:</strong> Terlambat lebih dari 1 jam 30 menit akan mendapatkan panggilan orang tua
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan Data Keterlambatan
+                        </button>
+                        <button type="button" id="resetBtn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-lates">2</h3>
+                            <p>Hari Ini</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="week-lates">4</h3>
+                            <p>Minggu Ini</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="top-class">XII-A</h3>
+                            <p>Kelas Terbanyak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <h2 class="section-title"><i class="fas fa-history"></i> Rekap Keterlambatan</h2>
+                
+                <div class="filter-section">
+                    <div class="filter-controls">
+                        <select id="filterDate">
+                            <option value="hari-ini">Hari Ini</option>
+                            <option value="minggu-ini">Minggu Ini</option>
+                            <option value="bulan-ini">Bulan Ini</option>
+                            <option value="semua">Semua Data</option>
+                        </select>
+                        
+                        <select id="filterClass">
+                            <option value="semua">Semua Kelas</option>
+                            <!-- Kelas X -->
+                            <option value="X-A">X-A</option>
+                            <option value="X-B">X-B</option>
+                            <option value="X-C">X-C</option>
+                            <option value="X-D">X-D</option>
+                            <option value="X-E">X-E</option>
+                            <option value="X-F">X-F</option>
+                            <option value="X-G">X-G</option>
+                            <option value="X-H">X-H</option>
+                            <option value="X-I">X-I</option>
+                            <option value="X-J">X-J</option>
+                            <option value="X-K">X-K</option>
+                            <option value="X-L">X-L</option>
+                            
+                            <!-- Kelas XI -->
+                            <option value="XI-A">XI-A</option>
+                            <option value="XI-B">XI-B</option>
+                            <option value="XI-C">XI-C</option>
+                            <option value="XI-D">XI-D</option>
+                            <option value="XI-E">XI-E</option>
+                            <option value="XI-F">XI-F</option>
+                            <option value="XI-G">XI-G</option>
+                            <option value="XI-H">XI-H</option>
+                            <option value="XI-I">XI-I</option>
+                            <option value="XI-J">XI-J</option>
+                            <option value="XI-K">XI-K</option>
+                            <option value="XI-L">XI-L</option>
+                            
+                            <!-- Kelas XII -->
+                            <option value="XII-A">XII-A</option>
+                            <option value="XII-B">XII-B</option>
+                            <option value="XII-C">XII-C</option>
+                            <option value="XII-D">XII-D</option>
+                            <option value="XII-E">XII-E</option>
+                            <option value="XII-F">XII-F</option>
+                            <option value="XII-G">XII-G</option>
+                            <option value="XII-H">XII-H</option>
+                            <option value="XII-I">XII-I</option>
+                            <option value="XII-J">XII-J</option>
+                            <option value="XII-K">XII-K</option>
+                        </select>
+                        
+                        <input type="text" id="searchBox" class="search-box" placeholder="Cari nama siswa...">
+                        
+                        <button id="exportBtn" class="btn btn-success">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="late-table" id="lateTable">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Waktu</th>
+                                <th>Durasi</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lateTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <i class="fas fa-clock"></i>
+                        <h3>Tidak Ada Data Keterlambatan</h3>
+                        <p>Semua siswa hadir tepat waktu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="current-time">
+            <i class="fas fa-clock"></i> Waktu Sistem: <span id="system-time">10:45:22</span> | 
+            <i class="fas fa-exclamation-triangle"></i> Batas Terlambat: <span id="late-threshold">15 menit</span> |
+            <i class="fas fa-user-clock"></i> Data Ditampilkan: <span id="data-count">4</span> siswa
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="logo.jpeg" alt="Logo SMAN 1 Tarakan">
+            </div>
+            <h3>SMAN 1 TARAKAN</h3>
+            <div class="footer-address">
+                Jl. Ki Hadjar Dewantara Kel. Karang Balik Kec. Tarakan Barat<br>
+                Kota Tarakan Prov. Kalimantan Utara<br>
+                Telepon: (0551) 21217 | Email: info@sman1tarakan.sch.id
+            </div>
+            
+            <div class="system-info">
+                <div class="system-info-item">
+                    <i class="fas fa-code"></i> Sistem Pendataan Keterlambatan Siswa
+                </div>
+                <div class="system-info-item">
+                    <i class="fas fa-calendar"></i> Versi 1.0 | 2026
+                </div>
+                <div class="system-info-item">
+                    <i class="fas fa-user-shield"></i> Hak Cipta Dilindungi
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2026 SMAN 1 Tarakan. Sistem Pendataan Keterlambatan Siswa. Hak Cipta Dilindungi Undang-Undang.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk konfirmasi penghapusan -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close">&times;</div>
+            <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Konfirmasi Penghapusan</h3>
+            <p>Apakah Anda yakin ingin menghapus data keterlambatan ini?</p>
+            <div id="deleteModalDetails"></div>
+            <div class="modal-buttons">
+                <button id="confirmDeleteBtn" class="btn btn-danger">Ya, Hapus</button>
+                <button id="cancelDeleteBtn" class="btn btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data contoh untuk memulai
+        let lateRecords = [];
+        let currentLateId = null;
+
+        // Jadwal masuk berdasarkan hari
+        const scheduleTimes = {
+            1: "07:15", // Senin
+            2: "07:15", // Selasa
+            3: "07:15", // Rabu
+            4: "07:15", // Kamis
+            5: "07:15", // Jumat
+        };
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            updateLateTable();
+            updateStats();
+            updateDateTime();
+            setRealTimeClock();
+        });
+
+        function initializeApp() {
+            // Set tanggal default untuk form (tanggal hari ini sesuai dunia nyata)
+            const today = new Date();
+            const todayStr = formatDateForInput(today);
+            
+            document.getElementById('lateDate').value = todayStr;
+            
+            // Set waktu default (waktu sekarang sesuai dunia nyata)
+            const now = new Date();
+            const timeStr = formatTimeForInput(now);
+            document.getElementById('lateTime').value = timeStr;
+            updateCurrentTimeDisplay();
+            
+            // Set tanggal pada header sesuai tanggal dunia nyata
+            updateHeaderDate();
+            
+            // Set alasan default
+            setSelectedReason('macet');
+            
+            // Tambah data contoh untuk demonstrasi
+            addSampleData();
+        }
+
+        function setupEventListeners() {
+            // Form submission
+            document.getElementById('lateForm').addEventListener('submit', handleFormSubmit);
+            
+            // Reset form
+            document.getElementById('resetBtn').addEventListener('click', resetForm);
+            
+            // Filter perubahan
+            document.getElementById('filterDate').addEventListener('change', updateLateTable);
+            document.getElementById('filterClass').addEventListener('change', updateLateTable);
+            
+            // Search input
+            document.getElementById('searchBox').addEventListener('input', updateLateTable);
+            
+            // Export button
+            document.getElementById('exportBtn').addEventListener('click', exportData);
+            
+            // Alasan keterlambatan
+            const reasonOptions = document.querySelectorAll('.reason-option');
+            reasonOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const reason = this.getAttribute('data-reason');
+                    setSelectedReason(reason);
+                });
+            });
+            
+            // Modal close buttons
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            document.getElementById('cancelDeleteBtn').addEventListener('click', function() {
+                document.getElementById('deleteModal').style.display = 'none';
+            });
+            
+            // Modal konfirmasi button
+            document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDelete);
+            
+            // Update waktu real-time
+            setInterval(updateCurrentTimeDisplay, 60000); // Update setiap menit
+            setInterval(updateDateTime, 1000); // Update setiap detik untuk waktu sistem
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Validasi input
+            const lateTime = document.getElementById('lateTime').value;
+            const lateDate = new Date(document.getElementById('lateDate').value);
+            const today = new Date();
+            
+            // Jika tanggal keterlambatan di masa depan
+            if (lateDate > today) {
+                alert('Tanggal keterlambatan tidak boleh di masa depan!');
+                return;
+            }
+            
+            // Generate ID baru
+            const newId = lateRecords.length > 0 ? Math.max(...lateRecords.map(record => record.id)) + 1 : 1;
+            
+            // Hitung durasi keterlambatan
+            const scheduleTime = getScheduleTime(lateDate);
+            const duration = calculateLateDuration(scheduleTime, lateTime);
+            
+            // Tentukan status berdasarkan durasi
+            let status = "terlambat";
+            if (duration.minutes > 60) {
+                status = "sangat_terlambat";
+            } else if (duration.minutes <= 10) {
+                status = "ringan";
+            }
+            
+            // Buat objek keterlambatan baru
+            const newLateRecord = {
+                id: newId,
+                studentName: document.getElementById('studentName').value,
+                studentClass: document.getElementById('studentClass').value,
+                lateDate: document.getElementById('lateDate').value,
+                lateTime: lateTime,
+                scheduleTime: scheduleTime,
+                duration: duration,
+                reason: document.getElementById('lateReason').value,
+                description: document.getElementById('lateDescription').value,
+                status: status,
+                recordedAt: new Date().toISOString()
+            };
+            
+            // Tambahkan ke array
+            lateRecords.push(newLateRecord);
+            
+            // Update tampilan
+            updateLateTable();
+            updateStats();
+            
+            // Reset form
+            resetForm();
+            
+            // Tampilkan pesan sukses
+            const statusText = getStatusText(status);
+            alert(`Data keterlambatan berhasil disimpan!\nID: ${newId}\nDurasi: ${duration.minutes} menit\nStatus: ${statusText}`);
+        }
+
+        function getScheduleTime(date) {
+            const dayOfWeek = date.getDay(); // 0 = Minggu, 1 = Senin, dst
+            return scheduleTimes[dayOfWeek] || "07:15";
+        }
+
+        function calculateLateDuration(scheduleTime, actualTime) {
+            // Konversi waktu ke menit
+            const scheduleParts = scheduleTime.split(':');
+            const actualParts = actualTime.split(':');
+            
+            const scheduleMinutes = parseInt(scheduleParts[0]) * 60 + parseInt(scheduleParts[1]);
+            const actualMinutes = parseInt(actualParts[0]) * 60 + parseInt(actualParts[1]);
+            
+            const diffMinutes = actualMinutes - scheduleMinutes;
+            
+            return {
+                minutes: diffMinutes > 0 ? diffMinutes : 0,
+                hours: Math.floor(diffMinutes / 60),
+                remainingMinutes: diffMinutes % 60
+            };
+        }
+
+        function resetForm() {
+            document.getElementById('lateForm').reset();
+            
+            // Set tanggal default sesuai tanggal dunia nyata
+            const today = new Date();
+            const todayStr = formatDateForInput(today);
+            const timeStr = formatTimeForInput(today);
+            
+            document.getElementById('lateDate').value = todayStr;
+            document.getElementById('lateTime').value = timeStr;
+            
+            // Reset alasan
+            setSelectedReason('macet');
+        }
+
+        function setSelectedReason(reason) {
+            // Hapus kelas selected dari semua alasan
+            document.querySelectorAll('.reason-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Tambahkan kelas selected ke alasan yang dipilih
+            document.querySelector(`.reason-option[data-reason="${reason}"]`).classList.add('selected');
+            
+            // Set nilai input hidden
+            document.getElementById('lateReason').value = reason;
+        }
+
+        function updateLateTable() {
+            const tableBody = document.getElementById('lateTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const filterDate = document.getElementById('filterDate').value;
+            const filterClass = document.getElementById('filterClass').value;
+            const searchQuery = document.getElementById('searchBox').value.toLowerCase();
+            
+            // Filter data
+            let filteredRecords = lateRecords;
+            const today = new Date();
+            
+            // Filter berdasarkan tanggal
+            if (filterDate !== 'semua') {
+                if (filterDate === 'hari-ini') {
+                    const todayStr = formatDateForInput(today);
+                    filteredRecords = filteredRecords.filter(record => record.lateDate === todayStr);
+                } else if (filterDate === 'minggu-ini') {
+                    const startOfWeek = getStartOfWeek(today);
+                    filteredRecords = filteredRecords.filter(record => {
+                        const recordDate = new Date(record.lateDate);
+                        return recordDate >= startOfWeek;
+                    });
+                } else if (filterDate === 'bulan-ini') {
+                    const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                    filteredRecords = filteredRecords.filter(record => {
+                        const recordDate = new Date(record.lateDate);
+                        return recordDate >= startOfMonth;
+                    });
+                }
+            }
+            
+            // Filter berdasarkan kelas
+            if (filterClass !== 'semua') {
+                filteredRecords = filteredRecords.filter(record => record.studentClass === filterClass);
+            }
+            
+            // Filter berdasarkan pencarian
+            if (searchQuery) {
+                filteredRecords = filteredRecords.filter(record => 
+                    record.studentName.toLowerCase().includes(searchQuery) ||
+                    record.studentClass.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            // Update total lates
+            document.getElementById('total-lates').textContent = lateRecords.length;
+            document.getElementById('data-count').textContent = filteredRecords.length;
+            
+            // Kosongkan tabel
+            tableBody.innerHTML = '';
+            
+            // Jika tidak ada data, tampilkan empty state
+            if (filteredRecords.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            // Sembunyikan empty state
+            emptyState.style.display = 'none';
+            
+            // Isi tabel dengan data
+            filteredRecords.forEach((record, index) => {
+                const row = document.createElement('tr');
+                
+                // Format tanggal
+                const dateFormatted = formatDate(record.lateDate);
+                
+                // Format durasi
+                let durationText = '';
+                if (record.duration.hours > 0) {
+                    durationText = `${record.duration.hours} jam ${record.duration.remainingMinutes} menit`;
+                } else {
+                    durationText = `${record.duration.minutes} menit`;
+                }
+                
+                // Tentukan status badge
+                let statusBadge = '';
+                if (record.status === 'ringan') {
+                    statusBadge = '<span class="status-badge status-ringan">Terlambat Ringan</span>';
+                } else if (record.status === 'sangat_terlambat') {
+                    statusBadge = '<span class="status-badge status-sangat-terlambat">Sangat Terlambat</span>';
+                } else {
+                    statusBadge = '<span class="status-badge status-terlambat">Terlambat</span>';
+                }
+                
+                // Alasan keterlambatan
+                const reasonText = getReasonText(record.reason);
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <strong>${record.studentName}</strong><br>
+                        <small style="color: #7f8c8d;">${reasonText}</small>
+                    </td>
+                    <td><strong>${record.studentClass}</strong></td>
+                    <td>
+                        <span class="time-cell">${record.lateTime}</span><br>
+                        <small>${dateFormatted}</small>
+                    </td>
+                    <td class="late-duration">${durationText}<br>
+                        <small>Jadwal: ${record.scheduleTime}</small>
+                    </td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <div class="action-icons">
+                            <i class="fas fa-trash-alt" title="Hapus Data" onclick="showDeleteModal(${record.id})"></i>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        function updateStats() {
+            const today = new Date();
+            const todayStr = formatDateForInput(today);
+            const startOfWeek = getStartOfWeek(today);
+            
+            // Hitung keterlambatan hari ini
+            const todayLates = lateRecords.filter(record => record.lateDate === todayStr).length;
+            
+            // Hitung keterlambatan minggu ini
+            const weekLates = lateRecords.filter(record => {
+                const recordDate = new Date(record.lateDate);
+                return recordDate >= startOfWeek;
+            }).length;
+            
+            // Cari kelas dengan keterlambatan terbanyak
+            const classCounts = {};
+            lateRecords.forEach(record => {
+                if (!classCounts[record.studentClass]) {
+                    classCounts[record.studentClass] = 0;
+                }
+                classCounts[record.studentClass]++;
+            });
+            
+            let topClass = "-";
+            let maxCount = 0;
+            for (const [className, count] of Object.entries(classCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    topClass = className;
+                }
+            }
+            
+            document.getElementById('today-lates').textContent = todayLates;
+            document.getElementById('week-lates').textContent = weekLates;
+            document.getElementById('top-class').textContent = topClass;
+        }
+
+        function getStartOfWeek(date) {
+            const day = date.getDay();
+            const diff = date.getDate() - day + (day === 0 ? -6 : 1); // Senin sebagai awal minggu
+            return new Date(date.setDate(diff));
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatDateForInput(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function formatTimeForInput(date) {
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
+
+        function formatTimeForDisplay(date) {
+            return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function getReasonText(reason) {
+            const reasons = {
+                'macet': 'Macet / Transportasi',
+                'sakit': 'Sakit / Keadaan Darurat',
+                'keluarga': 'Urusan Keluarga',
+                'lainnya': 'Lainnya'
+            };
+            return reasons[reason] || 'Tidak disebutkan';
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'ringan': 'Terlambat Ringan',
+                'terlambat': 'Terlambat',
+                'sangat_terlambat': 'Sangat Terlambat'
+            };
+            return statusMap[status] || 'Tidak Diketahui';
+        }
+
+        function showDeleteModal(id) {
+            currentLateId = id;
+            const record = lateRecords.find(r => r.id === id);
+            
+            if (record) {
+                document.getElementById('deleteModalDetails').innerHTML = `
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <p><strong>Nama Siswa:</strong> ${record.studentName}</p>
+                        <p><strong>Kelas:</strong> ${record.studentClass}</p>
+                        <p><strong>Tanggal:</strong> ${formatDate(record.lateDate)}</p>
+                        <p><strong>Waktu Datang:</strong> ${record.lateTime} (Terlambat ${record.duration.minutes} menit)</p>
+                        <p><strong>Alasan:</strong> ${getReasonText(record.reason)}</p>
+                        <p><strong>Keterangan:</strong> ${record.description || '-'}</p>
+                    </div>
+                `;
+                
+                document.getElementById('deleteModal').style.display = 'flex';
+            }
+        }
+
+        function confirmDelete() {
+            if (currentLateId) {
+                // Hapus dari array
+                lateRecords = lateRecords.filter(record => record.id !== currentLateId);
+                
+                // Update tampilan
+                updateLateTable();
+                updateStats();
+                
+                // Tutup modal
+                document.getElementById('deleteModal').style.display = 'none';
+                
+                alert('Data keterlambatan berhasil dihapus!');
+            }
+        }
+
+        function exportData() {
+            // Format data untuk CSV
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID,Nama Siswa,Kelas,Tanggal,Waktu Datang,Jadwal,Durasi (menit),Alasan,Keterangan,Status\n";
+            
+            lateRecords.forEach(record => {
+                const row = [
+                    record.id,
+                    `"${record.studentName}"`,
+                    record.studentClass,
+                    formatDate(record.lateDate),
+                    record.lateTime,
+                    record.scheduleTime,
+                    record.duration.minutes,
+                    getReasonText(record.reason),
+                    `"${record.description || '-'}"`,
+                    getStatusText(record.status)
+                ].join(",");
+                
+                csvContent += row + "\n";
+            });
+            
+            // Buat link untuk download
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `data_keterlambatan_${formatDateForInput(new Date())}.csv`);
+            document.body.appendChild(link);
+            
+            // Trigger download
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('Data berhasil diexport! File akan otomatis terunduh.');
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.getElementById('system-time').textContent = timeString;
+            
+            // Update setiap detik
+            setTimeout(updateDateTime, 1000);
+        }
+
+        function updateCurrentTimeDisplay() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = formatTimeForDisplay(now);
+        }
+
+        function updateHeaderDate() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', dateOptions);
+            document.getElementById('current-date').textContent = dateString;
+        }
+
+        function setRealTimeClock() {
+            // Update tanggal dan waktu di header
+            const updateHeaderTime = () => {
+                const now = new Date();
+                const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const dateString = now.toLocaleDateString('id-ID', dateOptions);
+                const timeString = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                
+                document.getElementById('header-date-time').textContent = `${dateString} ${timeString}`;
+            };
+            
+            updateHeaderTime();
+            setInterval(updateHeaderTime, 60000); // Update setiap menit
+        }
+
+        // Fungsi untuk menambah data contoh (untuk testing)
+        function addSampleData() {
+            const today = new Date();
+            const yesterday = new Date();
+            yesterday.setDate(today.getDate() - 1);
+            const lastWeek = new Date();
+            lastWeek.setDate(today.getDate() - 3);
+            
+            const sampleData = [
+                {
+                    id: 1,
+                    studentName: "Ryu Gus Tie",
+                    studentClass: "XII-K",
+                    lateDate: formatDateForInput(today),
+                    lateTime: "07:45",
+                    scheduleTime: getScheduleTime(today),
+                    duration: calculateLateDuration(getScheduleTime(today), "07:45"),
+                    reason: "macet",
+                    description: "Macet di perempatan Karang Balik",
+                    status: "terlambat",
+                    recordedAt: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    studentName: "Byeon Woo Seok",
+                    studentClass: "XI-C",
+                    lateDate: formatDateForInput(today),
+                    lateTime: "07:35",
+                    scheduleTime: getScheduleTime(today),
+                    duration: calculateLateDuration(getScheduleTime(today), "07:35"),
+                    reason: "sakit",
+                    description: "Pusing pagi, minum obat",
+                    status: "terlambat",
+                    recordedAt: new Date().toISOString()
+                },
+                {
+                    id: 3,
+                    studentName: "Minju",
+                    studentClass: "X-E",
+                    lateDate: formatDateForInput(yesterday),
+                    lateTime: "08:30",
+                    scheduleTime: getScheduleTime(yesterday),
+                    duration: calculateLateDuration(getScheduleTime(yesterday), "08:30"),
+                    reason: "keluarga",
+                    description: "Mengantar ibu ke puskesmas",
+                    status: "sangat_terlambat",
+                    recordedAt: new Date().toISOString()
+                },
+                {
+                    id: 4,
+                    studentName: "Wonhee",
+                    studentClass: "XII-A",
+                    lateDate: formatDateForInput(lastWeek),
+                    lateTime: "07:20",
+                    scheduleTime: getScheduleTime(lastWeek),
+                    duration: calculateLateDuration(getScheduleTime(lastWeek), "07:20"),
+                    reason: "lainnya",
+                    description: "Ban sepeda bocor",
+                    status: "ringan",
+                    recordedAt: new Date().toISOString()
+                }
+            ];
+            
+            lateRecords = sampleData;
+            updateLateTable();
+            updateStats();
+        }
+    </script>
+</body>
+</html>
